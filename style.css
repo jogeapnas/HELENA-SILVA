@@ -1,0 +1,107 @@
+:root {
+    --bg: #f8f8f8;
+    --text: #1a1a1a;
+    --gold: #c5a059;
+    --card-bg: #ffffff;
+    --accent: #eee;
+    --watermark: rgba(0, 0, 0, 0.05); /* Cor no modo claro */
+}
+
+body.dark-mode {
+    --bg: #121212;
+    --text: #f4f4f4;
+    --card-bg: #1e1e1e;
+    --accent: #333;
+    --watermark: rgba(255, 255, 255, 0.05); /* Cor no modo escuro */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); transition: 0.5s; overflow-x: hidden; }
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+/* MARCA D'ÁGUA DINÂMICA */
+.watermark-bg {
+    position: fixed; 
+    top: 50%; left: 50%; 
+    transform: translate(-50%, -50%) rotate(-20deg);
+    font-size: 15vw; 
+    color: var(--watermark); 
+    font-weight: 900; 
+    z-index: -1; 
+    pointer-events: none;
+    transition: color 0.5s ease;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* NAVEGAÇÃO */
+.nav-minimal { display: flex; justify-content: space-between; padding: 40px 0; align-items: center; }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; }
+.nav-links a { text-decoration: none; color: var(--text); margin-left: 25px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+
+/* LAYOUT PRINCIPAL */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 60px; /* Margem aumentada entre colunas */
+    align-items: start;
+    margin-top: 50px;
+}
+
+/* COLUNA 1: INFO E MARGENS */
+.font-archival {
+    font-family: 'Playfair Display', serif;
+    font-size: 6.5rem;
+    line-height: 0.85;
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+.subtitle { color: var(--gold); letter-spacing: 5px; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 10px; }
+.bio-text h3 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 20px; }
+.bio-text p { 
+    font-size: 1rem; 
+    line-height: 1.8; 
+    opacity: 0.9; 
+    margin-bottom: 35px; 
+    text-align: justify; /* Justificado como solicitado */
+}
+
+.btn-main {
+    display: inline-block; padding: 18px 40px; background: var(--text); color: var(--bg);
+    text-decoration: none; font-weight: 700; font-size: 0.9rem; border-radius: 2px; transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+.mini-feedbacks { margin-top: 60px; border-top: 1px solid var(--accent); padding-top: 30px; }
+.fb-item { margin-bottom: 25px; font-style: italic; font-size: 0.9rem; line-height: 1.6; }
+
+/* COLUNA 2: IMAGEM */
+.frame-wrapper { position: relative; padding: 20px; }
+.frame-wrapper img { width: 100%; height: 650px; object-fit: cover; border-radius: 5px; position: relative; z-index: 2; }
+.gold-frame {
+    position: absolute; top: 0; right: 0; width: 85%; height: 85%;
+    border: 2px solid var(--gold); z-index: 1; transform: translate(15px, -15px);
+}
+
+/* COLUNA 3: SERVIÇOS */
+.services-card { background: var(--card-bg); padding: 50px 40px; border: 1px solid var(--accent); position: sticky; top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+.services-card h2 { font-family: 'Playfair Display', serif; margin-bottom: 35px; letter-spacing: 2px; font-size: 1.8rem; }
+.service-list .s-item {
+    display: flex; justify-content: space-between; padding: 18px 0;
+    border-bottom: 1px solid var(--accent); font-size: 0.95rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1200px) {
+    .main-layout { grid-template-columns: 1fr; gap: 80px; }
+    .image-column { order: -1; max-width: 600px; margin: 0 auto; }
+    .container { padding: 0 25px; }
+}
+
+/* DARK TOGGLE & WHATS */
+.dark-toggle { position: fixed; top: 35px; right: 40px; background: none; border: 1px solid var(--accent); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; color: var(--text); z-index: 1000; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+.dark-toggle:hover { border-color: var(--gold); }
+.whatsapp-fixed { position: fixed; bottom: 35px; right: 40px; background: #25d366; padding: 18px; border-radius: 50%; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: 0.3s; }
+.whatsapp-fixed:hover { transform: scale(1.1); }
